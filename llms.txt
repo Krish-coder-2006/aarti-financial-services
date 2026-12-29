@@ -5,9 +5,11 @@
 Contact: +91 95121 20009 (phone and WhatsApp). Office: B-1007, Ganesh Glory 11, near S.G. Highway, Jagatpur, Gota, Ahmedabad.
 
 ## Pages
-- [Home](https://krish-coder-2006.github.io/aarti-financial-services/): life-stage guide, cost-of-waiting tool, family protection score, myths, FAQ
+- [Home](https://krish-coder-2006.github.io/aarti-financial-services/): example family plan by life stage, cost-of-waiting tool, protection checklist, FAQ
+- [Gujarati home](https://krish-coder-2006.github.io/aarti-financial-services/gu.html)
 - [Mutual funds & SIP](https://krish-coder-2006.github.io/aarti-financial-services/mutual-funds.html): how funds work, SIP, step-up SIP, lumpsum, STP, SWP, fund types, riskometer, costs
-- [Insurance](https://krish-coder-2006.github.io/aarti-financial-services/insurance.html): health, term, life and ULIP basics, life cover estimate, claim support
+- [Health insurance](https://krish-coder-2006.github.io/aarti-financial-services/health-insurance.html): choosing family health cover and claim support
+- [Term insurance](https://krish-coder-2006.github.io/aarti-financial-services/term-insurance.html): life cover estimate, term vs savings vs ULIP
 - [Calculators](https://krish-coder-2006.github.io/aarti-financial-services/calculators.html): SIP, step-up SIP, lumpsum, goal, retirement, emergency fund, term cover
 - [Learn](https://krish-coder-2006.github.io/aarti-financial-services/learn.html): money myths and glossary
 - [About](https://krish-coder-2006.github.io/aarti-financial-services/about.html): founder, mission, values, registrations

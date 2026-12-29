@@ -46,15 +46,15 @@
     const ticks = [0, Math.round((series.length - 1) / 2), series.length - 1]
       .map((i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === series.length - 1 ? 'end' : 'middle'}">Year ${series[i].y}</text>`).join('');
     svg.innerHTML = `
-      <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C565" stop-opacity=".55"/><stop offset="1" stop-color="#E3C565" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6F68" stop-opacity=".28"/><stop offset="1" stop-color="#0E6F68" stop-opacity="0"/></linearGradient></defs>
       <path d="${area('val')}" fill="url(#gv)"/>
-      <path d="${line('val')}" fill="none" stroke="#C9A227" stroke-width="3"/>
-      <path d="${area('inv')}" fill="rgba(15,118,110,.18)"/>
-      <path d="${line('inv')}" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="${line('val')}" fill="none" stroke="#0E6F68" stroke-width="3"/>
+      <path d="${area('inv')}" fill="rgba(138,154,174,.22)"/>
+      <path d="${line('inv')}" fill="none" stroke="#8A9AAE" stroke-width="2.5" stroke-dasharray="6 5"/>
       <line x1="${L}" x2="${W - R}" y1="${H - Bm}" y2="${H - Bm}" stroke="rgba(11,31,58,.2)"/>
-      <g font-size="13" fill="#4A5568">${ticks}</g>
-      <g font-size="13" font-weight="600"><rect x="${W - 210}" y="6" width="12" height="12" rx="3" fill="#C9A227"/><text x="${W - 192}" y="17" fill="#0B1F3A">Estimated value</text>
-      <rect x="${W - 90}" y="6" width="12" height="12" rx="3" fill="#0F766E"/><text x="${W - 72}" y="17" fill="#0B1F3A">Invested</text></g>`;
+      <g font-size="13" fill="#44546A">${ticks}</g>
+      <g font-size="13" font-weight="600"><rect x="${W - 210}" y="6" width="12" height="12" rx="3" fill="#0E6F68"/><text x="${W - 192}" y="17" fill="#0B1F3A">Estimated value</text>
+      <rect x="${W - 90}" y="6" width="12" height="12" rx="3" fill="#8A9AAE"/><text x="${W - 72}" y="17" fill="#0B1F3A">Invested</text></g>`;
   }
 
   const calcs = {

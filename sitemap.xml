@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/</loc><priority>1.0</priority></url>
+  <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/gu.html</loc><priority>0.9</priority></url>
   <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/mutual-funds.html</loc><priority>0.9</priority></url>
-  <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/insurance.html</loc><priority>0.9</priority></url>
+  <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/health-insurance.html</loc><priority>0.9</priority></url>
+  <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/term-insurance.html</loc><priority>0.9</priority></url>
   <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/calculators.html</loc><priority>0.9</priority></url>
   <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/learn.html</loc><priority>0.7</priority></url>
   <url><loc>https://krish-coder-2006.github.io/aarti-financial-services/about.html</loc><priority>0.7</priority></url>

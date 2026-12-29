@@ -1,27 +1,17 @@
-// Shared behaviour for every page; home-only features run only when their elements exist.
+// Shared behaviour. Page features run only when their elements exist.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Nav: solid on scroll, mobile menu
-  const nav = $('#nav'), menu = $('#menu'), toggle = $('#menuToggle');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
-  const closeMenu = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); };
-  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', menu.classList.toggle('open')));
-  $$('#menu a').forEach((a) => a.addEventListener('click', closeMenu));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); toggle.focus(); } });
+  // Mobile menu
+  const menu = $('#menu'), toggle = $('#menuToggle');
+  const close = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(menu.classList.toggle('open'))));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { close(); toggle.focus(); } });
 
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  $$('[data-reveal]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+  $$('.year').forEach((y) => (y.textContent = new Date().getFullYear()));
 
-  // Myth / fact cards
-  $$('.flip').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
-
-  // Glossary search (learn page)
+  // Glossary search
   const gs = $('#glossSearch');
   if (gs) gs.addEventListener('input', () => {
     const q = gs.value.trim().toLowerCase();
@@ -30,71 +20,62 @@
     $('#glossEmpty').hidden = shown > 0;
   });
 
-  $$('.year').forEach((y) => (y.textContent = new Date().getFullYear()));
-
-  // ---------- Home page only ----------
-  const life = $('#life'), track = $('#lifeTrack'), lifeBar = $('#lifeBar');
-  if (life && track) {
-    const pinned = () => !reduced && innerWidth > 980;
-    const lifeScroll = () => {
-      if (!pinned()) { track.style.transform = ''; return; }
-      const r = life.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-      track.style.transform = `translate3d(${-p * (track.scrollWidth - innerWidth + 48)}px,0,0)`;
-      lifeBar.style.width = p * 100 + '%';
-    };
-    addEventListener('scroll', lifeScroll, { passive: true });
-    addEventListener('resize', lifeScroll);
-    lifeScroll();
+  // Hero ledger: example plan per life stage
+  const PLANS = {
+    start: [['Emergency fund', 'Savings or a liquid fund', '3–6 months of expenses'], ['Your own health cover', 'Individual health policy', '₹5 lakh+ cover'], ['Start investing', 'Monthly SIP', '₹3,000 a month']],
+    married: [['Cover for both of you', 'Family floater health policy', '₹10 lakh+ cover'], ['Protect your income', 'Term insurance', '10–15× yearly income'], ['Shared goals', 'One SIP per goal', 'Home, travel, savings']],
+    kids: [["Child's education", 'Goal-based SIP', 'Target year 2040'], ['More life cover', 'Term insurance top-up', 'Loans plus goals'], ['Nominees updated', 'Every folio and policy', 'All accounts']],
+    retire: [['Monthly income', 'SWP from your funds', 'A planned payout'], ['Health cover continues', 'Keep or upgrade the policy', 'Before 60'], ['Lower risk', 'Shift to stable funds', 'Step by step']],
+  };
+  const rows = $('#ledgerRows');
+  if (rows) {
+    const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    $$('[data-stage]').forEach((b) => b.addEventListener('click', () => {
+      $$('[data-stage]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rows.innerHTML = PLANS[b.dataset.stage].map(([n, h, e]) => `<tr><th scope="row" class="margin">${esc(n)}</th><td>${esc(h)}</td><td>${esc(e)}</td></tr>`).join('');
+    }));
   }
 
+  // Cost of waiting
   const sip = $('#sip'), age = $('#age'), rate = $('#rate');
-  if (sip && age && rate && $('#earlyVal')) {
-    const sipValue = (m, years, yr) => { if (years <= 0) return 0; const r = yr / 1200, n = years * 12; return m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r); };
-    console.assert(Math.round(sipValue(1000, 1, 12)) === 12809, 'SIP formula check failed');
+  if (sip && age && rate) {
+    const fv = (m, years, yr) => { if (years <= 0) return 0; const r = yr / 1200, n = years * 12; return m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r); };
+    console.assert(Math.round(fv(1000, 1, 12)) === 12809, 'SIP formula check failed');
     const short = (x) => x >= 1e7 ? '₹' + (x / 1e7).toFixed(2) + ' Cr' : x >= 1e5 ? '₹' + (x / 1e5).toFixed(1) + ' L' : '₹' + Math.round(x).toLocaleString('en-IN');
-    const updateWait = () => {
-      const s = +sip.value, a = +age.value, rr = +rate.value;
-      const early = sipValue(s, 35, rr), late = sipValue(s, 60 - a, rr);
+    const update = () => {
+      const s = +sip.value, a = +age.value, r = +rate.value;
+      const early = fv(s, 35, r), late = fv(s, 60 - a, r);
       $('#sipOut').textContent = '₹' + s.toLocaleString('en-IN');
       $('#ageOut').textContent = a;
-      $('#rateOut').textContent = rr + '%';
+      $('#rateOut').textContent = r + '%';
       $('#earlyVal').textContent = short(early);
       $('#lateVal').textContent = short(late);
-      $('#lateLabel').textContent = 'Started at ' + a;
+      $('#lateLabel').textContent = 'Starts at ' + a;
       $('#gapYears').textContent = a - 25;
       $('#gapVal').textContent = short(early - late);
-      $('#earlyBar').style.height = '78%';
-      $('#lateBar').style.height = Math.max(3, (late / early) * 78) + '%';
+      $('#lateBar').style.width = Math.max(2, (late / early) * 100) + '%';
     };
-    [sip, age, rate].forEach((el) => el.addEventListener('input', updateWait));
-    updateWait();
+    [sip, age, rate].forEach((el) => el.addEventListener('input', update));
+    update();
   }
 
-  const qs = $$('#questions .q');
-  if (qs.length) {
-    const answers = qs.map(() => null);
-    const results = [
-      'Answer the four questions to see where your family stands.',
-      'Your family is exposed in a few important places. A short meeting can close the biggest gaps first.',
-      'A start, but key gaps remain. Let\u2019s find the one that matters most for your family.',
-      'Good foundation. A couple of gaps are worth fixing before life adds new chapters.',
-      'Nearly there. One gap left; let\u2019s make sure it\u2019s covered.',
-      'Strong protection. A yearly review keeps it that way as life changes.',
+  // Protection checklist
+  const checks = $$('#checks input');
+  if (checks.length) {
+    const msg = [
+      'Tick the boxes that apply to you.',
+      'Your family has a few important gaps. A short meeting can close the biggest ones first.',
+      'A start, but key gaps remain. Let\u2019s find the one that matters most.',
+      'Good foundation. One or two gaps are worth fixing.',
+      'Nearly there. One gap left to close.',
+      'Well protected. A yearly review keeps it that way.',
     ];
     const update = () => {
-      const answered = answers.filter((a) => a !== null).length, score = answers.filter(Boolean).length;
+      const score = checks.filter((c) => c.checked).length;
       $('#score').textContent = score;
-      const h = (score / 4) * 230, fill = $('#shieldFill');
-      fill.setAttribute('y', 230 - h);
-      fill.setAttribute('height', h);
-      $('#result').textContent = answered < qs.length ? results[0] : results[score + 1];
-      $('#checkCta').href = 'https://wa.me/919512120009?text=' + encodeURIComponent(`Hi AARTI, my family protection score on your website is ${score}/4. I'd like to book a meeting to close the gaps.`);
+      $$('.meter i').forEach((m, i) => m.classList.toggle('on', i < score));
+      $('#result').textContent = msg[score + 1];
     };
-    qs.forEach((q, i) => $$('button', q).forEach((b) => b.addEventListener('click', () => {
-      answers[i] = b.classList.contains('yes');
-      $$('button', q).forEach((x) => x.setAttribute('aria-pressed', x === b));
-      update();
-    })));
+    checks.forEach((c) => c.addEventListener('change', update));
   }
 })();

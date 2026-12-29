@@ -11,33 +11,39 @@ B = os.path.join(ROOT, '_build')
 # shortcut: GitHub Pages address; change to the real domain (with trailing slash) when one is connected
 BASE = 'https://krish-coder-2006.github.io/aarti-financial-services/'
 
-MENU = [('index.html', 'Home'), ('mutual-funds.html', 'Mutual funds'), ('insurance.html', 'Insurance'),
+MENU = [('mutual-funds.html', 'Mutual funds'), ('health-insurance.html', 'Health insurance'), ('term-insurance.html', 'Term insurance'),
         ('calculators.html', 'Calculators'), ('learn.html', 'Learn'), ('about.html', 'About')]
 
 PAGES = [
-    dict(file='index.html', title='AARTI Financial Services | Mutual Funds, SIP & Insurance across India',
-         desc='Mutual funds, SIPs, health and term insurance for families across India. AMFI Registered Mutual Fund Distributor and NJ Wealth Partner. 500+ families served.',
-         scripts=['orb.js'], body_class='home', crumb=None, priority='1.0'),
-    dict(file='mutual-funds.html', title='Mutual Funds & SIP | AARTI Financial Services',
-         desc='How mutual funds work, SIP, step-up SIP, lumpsum, STP and SWP explained simply, with risk levels, costs and goal-based investing support from AARTI.',
+    dict(file='index.html', title='AARTI Financial Services | Mutual Funds, SIP & Insurance in Ahmedabad',
+         desc='Mutual funds, SIPs, health and term insurance for families in Ahmedabad and across India. AMFI Registered Mutual Fund Distributor and NJ Wealth Partner.',
+         scripts=[], crumb=None, priority='1.0', alt='gu.html'),
+    dict(file='gu.html', lang='gu', title='આરતી ફાઇનાન્શિયલ સર્વિસીસ | મ્યુચ્યુઅલ ફંડ, SIP અને વીમો, અમદાવાદ',
+         desc='અમદાવાદ અને સમગ્ર ભારતના પરિવારો માટે મ્યુચ્યુઅલ ફંડ, SIP, હેલ્થ અને ટર્મ ઇન્શ્યોરન્સ. AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ ડિસ્ટ્રિબ્યુટર અને NJ Wealth પાર્ટનર.',
+         scripts=[], crumb='ગુજરાતી', priority='0.9', alt='index.html'),
+    dict(file='mutual-funds.html', title='Mutual Fund Distributor in Ahmedabad | SIP & Mutual Funds | AARTI',
+         desc='Start a SIP or invest a lumpsum with an AMFI Registered Mutual Fund Distributor in Ahmedabad. How funds work, fund types, risk levels and costs, explained simply.',
          scripts=[], crumb='Mutual funds', priority='0.9'),
-    dict(file='insurance.html', title='Health, Term & Life Insurance | AARTI Financial Services',
-         desc='Health insurance, term insurance and life cover explained: what to check before you buy, how much cover you may need, and how AARTI supports you at claim time.',
-         scripts=['calculators.js'], crumb='Insurance', priority='0.9'),
-    dict(file='calculators.html', title='SIP, Goal, Retirement & Term Cover Calculators | AARTI',
-         desc='Free SIP, step-up SIP, lumpsum, goal, retirement, emergency fund and term cover calculators with charts. Illustrative estimates in Indian rupees.',
+    dict(file='health-insurance.html', title='Health Insurance in Ahmedabad | Family Health Cover | AARTI',
+         desc='Choose the right family health insurance: sum insured, room rent limits, waiting periods, co-pay and claim support from AARTI Financial Services, Ahmedabad.',
+         scripts=[], crumb='Health insurance', priority='0.9'),
+    dict(file='term-insurance.html', title='Term Insurance & Life Cover in Ahmedabad | AARTI Financial Services',
+         desc='How much term insurance do you need? Estimate your life cover, compare term, savings and ULIP plans, and get claim support from AARTI in Ahmedabad.',
+         scripts=['calculators.js'], crumb='Term insurance', priority='0.9'),
+    dict(file='calculators.html', title='SIP Calculator, Goal, Retirement & Term Cover Calculators | AARTI',
+         desc='Free SIP, step-up SIP, lumpsum, goal, retirement, emergency fund and term cover calculators in Indian rupees, with charts. Illustrative estimates.',
          scripts=['calculators.js'], crumb='Calculators', priority='0.9'),
-    dict(file='learn.html', title='Money Myths & Glossary | Learn with AARTI Financial Services',
-         desc='Common money myths busted and a plain-language glossary of mutual fund and insurance terms: NAV, expense ratio, exit load, riskometer, co-pay, waiting period and more.',
+    dict(file='learn.html', title='Money Myths & Mutual Fund Glossary | AARTI Financial Services',
+         desc='Common money myths answered and a plain-language glossary of mutual fund and insurance terms: NAV, expense ratio, exit load, riskometer, co-pay and more.',
          scripts=[], crumb='Learn', priority='0.7'),
-    dict(file='about.html', title='About Us | AARTI Financial Services, founded by Kush Thakkar',
-         desc='Meet AARTI Financial Services: our founder Kush Thakkar, our mission, values, registrations and how we work with 500+ families across India.',
+    dict(file='about.html', title='About AARTI Financial Services | Founder Kush Thakkar, Ahmedabad',
+         desc='AARTI Financial Services, Gota, Ahmedabad: founder Kush Thakkar, our approach, registrations and how we work with 500+ families across India.',
          scripts=[], crumb='About', priority='0.7'),
-    dict(file='contact.html', title='Contact & Book a Meeting | AARTI Financial Services',
-         desc='Book a meeting with AARTI Financial Services at our Gota, Ahmedabad office or over phone, video call or WhatsApp from anywhere in India.',
+    dict(file='contact.html', title='Contact AARTI Financial Services | Gota, Ahmedabad | Book a Meeting',
+         desc='Book a meeting with AARTI Financial Services at our office in Gota, Ahmedabad, or by phone, video call or WhatsApp from anywhere in India.',
          scripts=['contact.js'], crumb='Contact', priority='0.8'),
     dict(file='grievance.html', title='Grievance Redressal | AARTI Financial Services',
-         desc='How to raise a complaint with AARTI Financial Services and how to escalate it to the fund house, SEBI SCORES, SMART ODR, IRDAI Bima Bharosa or the Insurance Ombudsman.',
+         desc='How to raise a complaint with AARTI Financial Services and escalate it to the fund house, SEBI SCORES, SMART ODR, IRDAI Bima Bharosa or the Insurance Ombudsman.',
          scripts=[], crumb='Grievance redressal', priority='0.4'),
     dict(file='privacy.html', title='Privacy Policy | AARTI Financial Services',
          desc='What information AARTI Financial Services collects, how it is used and protected, and how to contact us about your data.',
@@ -49,8 +55,15 @@ PAGES = [
          desc='This page could not be found.', scripts=[], crumb=None, noindex=True),
 ]
 
+UI = {
+    'en': dict(util_left='AMFI Registered Mutual Fund Distributor, ARN-[XXXXXX]. NJ Wealth Partner.', cta='Book a meeting',
+               lang_href='gu.html', lang_code='gu', lang_label='ગુજરાતી', home='Home', locale='en_IN'),
+    'gu': dict(util_left='AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ ડિસ્ટ્રિબ્યુટર, ARN-[XXXXXX]. NJ Wealth પાર્ટનર.', cta='મીટિંગ બુક કરો',
+               lang_href='index.html', lang_code='en', lang_label='English', home='હોમ', locale='gu_IN'),
+}
+
 ORG = {
-    '@type': 'FinancialService', '@id': BASE + '#org', 'name': 'AARTI Financial Services', 'url': BASE,
+    '@type': ['FinancialService', 'InsuranceAgency'], '@id': BASE + '#org', 'name': 'AARTI Financial Services', 'url': BASE,
     'logo': BASE + 'images/aarti-logo.png', 'image': BASE + 'images/og-image.jpg',
     'description': 'AMFI Registered Mutual Fund Distributor and NJ Wealth Partner offering mutual funds, SIPs, health insurance and life insurance to families across India.',
     'telephone': '+91-95121-20009',
@@ -76,7 +89,7 @@ def jsonld(page, body):
     url = BASE + ('' if page['file'] == 'index.html' else page['file'])
     graph.append({'@type': 'WebPage', 'url': url, 'name': page['title'], 'description': page['desc'],
                   'isPartOf': {'@type': 'WebSite', 'name': 'AARTI Financial Services', 'url': BASE},
-                  'publisher': {'@id': BASE + '#org'}, 'inLanguage': 'en-IN'})
+                  'publisher': {'@id': BASE + '#org'}, 'inLanguage': 'gu-IN' if page.get('lang') == 'gu' else 'en-IN'})
     if page.get('crumb'):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE},
@@ -92,16 +105,26 @@ def build():
     head, header, footer = read('partials', 'head.html'), read('partials', 'header.html'), read('partials', 'footer.html')
     for page in PAGES:
         body = read('pages', page['file'])
+        ui = UI[page.get('lang', 'en')]
         menu = '\n        '.join(
             f'<a href="{f}"' + (' aria-current="page"' if f == page['file'] else '') + f'>{label}</a>' for f, label in MENU)
         url = BASE + ('' if page['file'] == 'index.html' else page['file'])
         crumb = ''
         if page.get('crumb'):
-            crumb = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{page["crumb"]}</span></nav>'
+            crumb = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{ui["home"]}</a><span aria-hidden="true">/</span><span aria-current="page">{page["crumb"]}</span></nav>'
+        alternates = ''
+        if page.get('alt'):
+            pair = {page['file']: page.get('lang', 'en'), page['alt']: 'en' if page.get('lang') == 'gu' else 'gu'}
+            alternates = '\n'.join(f'  <link rel="alternate" hreflang="{l}" href="{BASE + ("" if f == "index.html" else f)}">' for f, l in pair.items())
+            alternates += f'\n  <link rel="alternate" hreflang="x-default" href="{BASE}">'
         out = head.format(title=html.escape(page['title']), desc=html.escape(page['desc']), url=url, base=BASE,
-                          robots='noindex, follow' if page.get('noindex') else 'index, follow',
+                          robots='noindex, follow' if page.get('noindex') else 'index, follow', lang=page.get('lang', 'en'),
+                          locale=ui['locale'], alternates=alternates,
                           jsonld=jsonld(page, body), bodyclass=page.get('body_class', 'inner'))
-        out += header.replace('{menu}', menu)
+        hdr = header.replace('{menu}', menu)
+        for k in ('util_left', 'cta', 'lang_href', 'lang_code', 'lang_label'):
+            hdr = hdr.replace('{' + k + '}', ui[k])
+        out += hdr
         out += '\n  <main id="main">\n' + body.replace('{crumbs}', crumb) + '\n  </main>\n\n'
         out += footer.replace('{scripts}', '\n'.join(f'  <script src="{s}" defer></script>' for s in page['scripts']))
         open(os.path.join(ROOT, page['file']), 'w', encoding='utf-8').write(out)
