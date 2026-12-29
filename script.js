@@ -2,6 +2,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Mobile menu
   const menu = $('#menu'), toggle = $('#menuToggle');
@@ -32,7 +33,11 @@
     const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
     $$('[data-stage]').forEach((b) => b.addEventListener('click', () => {
       $$('[data-stage]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      rows.innerHTML = PLANS[b.dataset.stage].map(([n, h, e]) => `<tr><th scope="row" class="margin">${esc(n)}</th><td>${esc(h)}</td><td>${esc(e)}</td></tr>`).join('');
+      rows.classList.add('swap'); // slide old rows out, new rows in
+      setTimeout(() => {
+        rows.innerHTML = PLANS[b.dataset.stage].map(([n, h, e]) => `<tr><th scope="row" class="margin">${esc(n)}</th><td>${esc(h)}</td><td>${esc(e)}</td></tr>`).join('');
+        requestAnimationFrame(() => requestAnimationFrame(() => rows.classList.remove('swap')));
+      }, reduced ? 0 : 220);
     }));
   }
 
@@ -42,17 +47,25 @@
     const fv = (m, years, yr) => { if (years <= 0) return 0; const r = yr / 1200, n = years * 12; return m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r); };
     console.assert(Math.round(fv(1000, 1, 12)) === 12809, 'SIP formula check failed');
     const short = (x) => x >= 1e7 ? '₹' + (x / 1e7).toFixed(2) + ' Cr' : x >= 1e5 ? '₹' + (x / 1e5).toFixed(1) + ' L' : '₹' + Math.round(x).toLocaleString('en-IN');
+    // Numbers roll to their new value so the change is visible
+    const count = (el, to) => {
+      const from = el._v ?? to; el._v = to;
+      if (reduced || from === to) { el.textContent = short(to); return; }
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 380); el.textContent = short(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
     const update = () => {
       const s = +sip.value, a = +age.value, r = +rate.value;
       const early = fv(s, 35, r), late = fv(s, 60 - a, r);
       $('#sipOut').textContent = '₹' + s.toLocaleString('en-IN');
       $('#ageOut').textContent = a;
       $('#rateOut').textContent = r + '%';
-      $('#earlyVal').textContent = short(early);
-      $('#lateVal').textContent = short(late);
+      count($('#earlyVal'), early);
+      count($('#lateVal'), late);
       $('#lateLabel').textContent = 'Starts at ' + a;
       $('#gapYears').textContent = a - 25;
-      $('#gapVal').textContent = short(early - late);
+      count($('#gapVal'), early - late);
       $('#lateBar').style.width = Math.max(2, (late / early) * 100) + '%';
     };
     [sip, age, rate].forEach((el) => el.addEventListener('input', update));

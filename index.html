@@ -29,7 +29,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["FinancialService", "InsuranceAgency"], "@id": "https://krish-coder-2006.github.io/aarti-financial-services/#org", "name": "AARTI Financial Services", "url": "https://krish-coder-2006.github.io/aarti-financial-services/", "logo": "https://krish-coder-2006.github.io/aarti-financial-services/images/aarti-logo.png", "image": "https://krish-coder-2006.github.io/aarti-financial-services/images/og-image.jpg", "description": "AMFI Registered Mutual Fund Distributor and NJ Wealth Partner offering mutual funds, SIPs, health insurance and life insurance to families across India.", "telephone": "+91-95121-20009", "address": {"@type": "PostalAddress", "streetAddress": "B-1007, Ganesh Glory 11, near S.G. Highway, Jagatpur, Gota", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN"}, "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@type": "Person", "name": "Kush Thakkar", "jobTitle": "Founder"}, "sameAs": ["https://www.instagram.com/aarti_financial_services/"], "knowsAbout": ["Mutual funds", "Systematic Investment Plan", "Health insurance", "Term insurance", "Retirement planning"]}, {"@type": "WebPage", "url": "https://krish-coder-2006.github.io/aarti-financial-services/", "name": "AARTI Financial Services | Mutual Funds, SIP & Insurance in Ahmedabad", "description": "Mutual funds, SIPs, health and term insurance for families in Ahmedabad and across India. AMFI Registered Mutual Fund Distributor and NJ Wealth Partner.", "isPartOf": {"@type": "WebSite", "name": "AARTI Financial Services", "url": "https://krish-coder-2006.github.io/aarti-financial-services/"}, "publisher": {"@id": "https://krish-coder-2006.github.io/aarti-financial-services/#org"}, "inLanguage": "en-IN"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my money safe with AARTI?", "acceptedAnswer": {"@type": "Answer", "text": "Your money goes directly to the fund house or insurer in your own name, never to us. You receive statements from the fund house for every investment."}}, {"@type": "Question", "name": "How much do I need to start a SIP?", "acceptedAnswer": {"@type": "Answer", "text": "Many schemes let you start with a small monthly amount. We'll help you pick an amount that fits your budget today and can grow with your income."}}, {"@type": "Question", "name": "I don't live in Ahmedabad. Can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work with families across India by phone, video call and WhatsApp, and the paperwork is digital."}}, {"@type": "Question", "name": "What is NJ Wealth and why do you use it?", "acceptedAnswer": {"@type": "Answer", "text": "NJ Wealth is one of India's large investment platforms. As an NJ Wealth Partner, we process your mutual fund investments through NJ's platform, and our team stays your personal contact."}}, {"@type": "Question", "name": "How does AARTI get paid?", "acceptedAnswer": {"@type": "Answer", "text": "As a mutual fund distributor we earn commission from fund houses and insurers on regular plans. You pay no separate fee, and we explain this openly."}}]}]}</script>
 </head>
@@ -63,7 +63,7 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero hero-brand dots">
       <div class="wrap">
         <div class="hero-copy">
           <h1>Mutual funds and insurance for your family, explained simply.</h1>
@@ -82,6 +82,20 @@
           </div>
         </div>
 
+        <div class="stage-art" aria-hidden="false">
+          <span class="glow" aria-hidden="true"></span>
+          <svg class="crescent" viewBox="0 0 470 470" aria-hidden="true"><path d="M60 300 A 190 190 0 1 1 410 300" fill="none" stroke="#E3C565" stroke-width="2.2" stroke-linecap="round" opacity="1"/><circle cx="60" cy="300" r="4" fill="#E3C565"/><circle cx="410" cy="300" r="4" fill="#E3C565"/></svg>
+          <div class="arch"><picture><source srcset="images/owner-portrait.webp" type="image/webp"><img src="images/owner-portrait.jpg" alt="Kush Thakkar, founder of AARTI Financial Services" width="800" height="1000" fetchpriority="high"></picture></div>
+          <p class="name-tag"><b>Kush Thakkar</b>, Founder</p>
+        </div>
+      </div>
+    </section>
+    <section class="ledger-band">
+      <div class="wrap">
+        <div class="head">
+          <h2>A plan for every stage of life</h2>
+          <p class="lead">Your needs change as life changes. Pick a stage to see what a family plan usually covers, then we tailor it to you.</p>
+        </div>
         <div class="ledger" id="ledger">
           <div class="ledger-top"><h2>What your family plan could look like</h2><span>Example</span></div>
           <div class="stages" role="group" aria-label="Choose a life stage">
@@ -104,17 +118,17 @@
       </div>
     </section>
 
-    <section class="band">
+    <section class="band dark on-dark dots">
       <div class="wrap">
         <div class="head">
           <h2>What we help with</h2>
           <p class="lead">Most families need three things: a safety net, protection, and money that grows. We set up all three and look after them.</p>
         </div>
-        <div class="rows">
-          <a class="row" href="mutual-funds.html"><h3>Mutual funds and SIP</h3><p>Monthly SIPs, lumpsum, STP and SWP across fund houses, each linked to a goal with a target year.</p><span class="go">Mutual funds</span></a>
-          <a class="row" href="health-insurance.html"><h3>Health insurance</h3><p>A family health policy of your own, chosen for the right sum insured and fewest limits, with help at claim time.</p><span class="go">Health insurance</span></a>
-          <a class="row" href="term-insurance.html"><h3>Term and life insurance</h3><p>Enough life cover to protect your family's income and loans. We also explain savings plans and ULIPs.</p><span class="go">Term insurance</span></a>
-          <a class="row" href="calculators.html#goal"><h3>Goal planning</h3><p>Child's education, a home, retirement: we work out the monthly amount each goal needs and track it with you.</p><span class="go">Goal planner</span></a>
+        <div class="svc">
+          <a href="mutual-funds.html"><svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 42h36" stroke="#3FB4B0" stroke-width="2"/><rect x="11" y="30" width="6" height="12" rx="1.5" stroke="#3FB4B0" stroke-width="2"/><rect x="23" y="22" width="6" height="20" rx="1.5" stroke="#3FB4B0" stroke-width="2"/><rect x="35" y="12" width="6" height="30" rx="1.5" stroke="#E3C565" stroke-width="2"/><path d="M10 22l10-8 8 5 14-11" stroke="#E3C565" stroke-width="2"/></svg><h3>Mutual funds and SIP</h3><p>Monthly SIPs, lumpsum, STP and SWP across fund houses, each linked to a goal.</p><span>Mutual funds</span></a>
+          <a href="health-insurance.html"><svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 44s-15-9-18-19a9 9 0 0 1 18-6 9 9 0 0 1 18 6c-3 10-18 19-18 19z" stroke="#3FB4B0" stroke-width="2"/><path d="M26 22v10M21 27h10" stroke="#E3C565" stroke-width="2.2"/></svg><h3>Health insurance</h3><p>A family policy of your own with the right cover, and help at claim time.</p><span>Health insurance</span></a>
+          <a href="term-insurance.html"><svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 7l16 6v12c0 10-7 17-16 20-9-3-16-10-16-20V13z" stroke="#3FB4B0" stroke-width="2"/><path d="M19 26l5 5 9-10" stroke="#E3C565" stroke-width="2.2"/></svg><h3>Term and life insurance</h3><p>Enough life cover to protect your family's income and loans.</p><span>Term insurance</span></a>
+          <a href="calculators.html#goal"><svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="17" stroke="#3FB4B0" stroke-width="2"/><circle cx="26" cy="26" r="10" stroke="#3FB4B0" stroke-width="2"/><circle cx="26" cy="26" r="3" fill="#E3C565"/><path d="M26 26l14-14M34 10h6v6" stroke="#E3C565" stroke-width="2"/></svg><h3>Goal planning</h3><p>Education, a home, retirement: the monthly amount each goal needs, tracked with you.</p><span>Goal planner</span></a>
         </div>
       </div>
     </section>
@@ -131,10 +145,10 @@
           <label class="field"><span>Second friend starts at age <output id="ageOut">35</output></span><input type="range" id="age" min="26" max="50" step="1" value="35"></label>
           <label class="field"><span>Assumed yearly return <output id="rateOut">12%</output></span><input type="range" id="rate" min="6" max="14" step="0.5" value="12"></label>
           <div class="compare" aria-live="polite">
-            <div class="compare-row"><span>Starts at 25</span><span class="bar"><i id="earlyBar" style="width:100%"></i></span><b id="earlyVal">—</b></div>
-            <div class="compare-row late"><span id="lateLabel">Starts at 35</span><span class="bar"><i id="lateBar" style="width:30%"></i></span><b id="lateVal">—</b></div>
+            <div class="compare-row"><span>Starts at 25</span><span class="bar"><i id="earlyBar" style="width:100%"></i></span><b id="earlyVal" class="tick">—</b></div>
+            <div class="compare-row late"><span id="lateLabel">Starts at 35</span><span class="bar"><i id="lateBar" style="width:30%"></i></span><b id="lateVal" class="tick">—</b></div>
           </div>
-          <p class="gap-line">Waiting <span id="gapYears">10</span> years could mean <b id="gapVal">—</b> less at 60.</p>
+          <p class="gap-line">Waiting <span id="gapYears">10</span> years could mean <b id="gapVal" class="tick">—</b> less at 60.</p>
         </div>
       </div>
     </section>
@@ -163,7 +177,7 @@
       </div>
     </section>
 
-    <section class="band dark on-dark">
+    <section class="band tint">
       <div class="wrap">
         <div class="head">
           <h2>How we work with you</h2>
@@ -180,8 +194,7 @@
 
     <section class="band">
       <div class="wrap">
-        <figure class="founder" style="margin:0">
-          <picture><source srcset="images/owner-portrait.webp" type="image/webp"><img src="images/owner-portrait.jpg" alt="Kush Thakkar, founder of AARTI Financial Services" width="800" height="1000" loading="lazy"></picture>
+        <figure class="founder quote-only" style="margin:0">
           <div>
             <blockquote>"Most families don't need more products. They need someone who explains things simply, and who is still there years later."</blockquote>
             <figcaption><b>Kush Thakkar</b>, Founder, AARTI Financial Services</figcaption>
@@ -216,7 +229,7 @@
       </div>
     </section>
 
-    <section class="band dark on-dark cta">
+    <section class="band dark on-dark cta dots">
       <div class="wrap">
         <div class="head" style="margin-bottom:0">
           <h2>One right decision makes a lifetime of difference.</h2>
