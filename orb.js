@@ -2,6 +2,7 @@
 // and a crescent ring echoing the logo. Classic script (not a module) so it also runs when index.html is opened by double-click.
 // Falls back to the CSS glow if WebGL or the CDN is unavailable.
 (() => {
+const start = () => {
 if (!window.THREE) return; // CDN blocked or offline: CSS glow stays
 
 const canvas = document.getElementById('orb');
@@ -120,4 +121,12 @@ if (renderer) {
   else renderer.setAnimationLoop(() => { if (visible) frame(); });
   canvas.classList.add('ready');
 }
+};
+// Load Three.js (~600 KB) only on pages with the hero canvas, without blocking first paint.
+if (!document.getElementById('orb')) return;
+const lib = document.createElement('script');
+lib.src = 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+lib.async = true;
+lib.onload = start;
+document.head.appendChild(lib);
 })();

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krish-coder-2006.github.io/aarti-financial-services/sitemap.xml

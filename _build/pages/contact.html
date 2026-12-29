@@ -1,0 +1,66 @@
+    <section class="page-hero">
+      <div class="wrap">
+        {crumbs}
+        <span class="kicker">Contact</span>
+        <h1 class="title">Let's light up your family's <em>next right decision.</em></h1>
+        <p class="lead">Visit our office in Gota, Ahmedabad, or talk to us over a call, video call or WhatsApp from anywhere in India.</p>
+      </div>
+    </section>
+
+    <section class="paper pad" style="padding-top:40px">
+      <div class="wrap contact-grid">
+        <form class="panel form" id="meetForm" novalidate>
+          <h2 class="calc-h">Book a meeting</h2>
+          <p class="fine" style="margin-top:-12px">Fill this in and tap send. It opens WhatsApp with your message ready, so you can check it before sending.</p>
+          <div class="f-row">
+            <label for="f-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <p class="f-err" id="e-name" hidden>Please enter your name.</p>
+          </div>
+          <div class="f-row">
+            <label for="f-phone">Mobile number <span aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10" aria-describedby="e-phone">
+            <p class="f-err" id="e-phone" hidden>Please enter a 10-digit mobile number.</p>
+          </div>
+          <div class="f-2">
+            <div class="f-row"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+            <div class="f-row"><label for="f-mode">Meet how?</label>
+              <select id="f-mode" name="mode"><option>At your office</option><option>Phone call</option><option>Video call</option><option>WhatsApp chat</option></select></div>
+          </div>
+          <fieldset class="f-row">
+            <legend>I'm interested in</legend>
+            <div class="chips-in">
+              <label><input type="checkbox" name="interest" value="SIP / mutual funds"> SIP &amp; mutual funds</label>
+              <label><input type="checkbox" name="interest" value="Health insurance"> Health insurance</label>
+              <label><input type="checkbox" name="interest" value="Term / life insurance"> Term &amp; life</label>
+              <label><input type="checkbox" name="interest" value="Retirement"> Retirement</label>
+              <label><input type="checkbox" name="interest" value="Child's education"> Child's education</label>
+              <label><input type="checkbox" name="interest" value="Review my existing investments"> Review existing investments</label>
+            </div>
+          </fieldset>
+          <div class="f-2">
+            <div class="f-row"><label for="f-time">Best time</label><select id="f-time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+            <div class="f-row"><label for="f-lang">Language</label><select id="f-lang" name="lang"><option>Gujarati</option><option>Hindi</option><option>English</option></select></div>
+          </div>
+          <div class="f-row"><label for="f-msg">Anything you'd like us to know?</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+          <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+          <p class="fine">Your details go only to AARTI on WhatsApp. This website does not store them. See our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+
+        <div class="contact-side">
+          <div class="c-card">
+            <h2 class="foot-h dark">Office</h2>
+            <address>B-1007, Ganesh Glory 11,<br>near S.G. Highway, Jagatpur,<br>Gota, Ahmedabad, Gujarat</address>
+            <p>[Office hours]</p>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Ganesh+Glory+11+Jagatpur+Gota+Ahmedabad">Get directions</a>
+          </div>
+          <div class="c-card">
+            <h2 class="foot-h dark">Talk to us</h2>
+            <a class="big-link" href="tel:+919512120009">+91 95121 20009</a>
+            <a class="big-link" href="https://wa.me/919512120009">WhatsApp chat →</a>
+            <span>[email address]</span>
+          </div>
+          <iframe class="map" title="Map showing AARTI Financial Services office at Ganesh Glory 11, Gota, Ahmedabad" src="https://www.google.com/maps?q=Ganesh+Glory+11,+Jagatpur,+Gota,+Ahmedabad&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>

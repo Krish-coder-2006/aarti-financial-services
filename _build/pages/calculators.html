@@ -1,0 +1,117 @@
+    <section class="page-hero">
+      <div class="wrap">
+        {crumbs}
+        <span class="kicker">Calculators</span>
+        <h1 class="title">Plan in rupees, <em>not guesses.</em></h1>
+        <p class="lead">Seven quick calculators for the money questions families ask us most. Move the sliders; the numbers and charts update instantly.</p>
+      </div>
+    </section>
+
+    <section class="paper pad calc-page">
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Calculators">
+          <button role="tab" id="t-sip" aria-controls="sip" aria-selected="true">SIP</button>
+          <button role="tab" id="t-stepup" aria-controls="stepup" aria-selected="false" tabindex="-1">Step-up SIP</button>
+          <button role="tab" id="t-lumpsum" aria-controls="lumpsum" aria-selected="false" tabindex="-1">Lumpsum</button>
+          <button role="tab" id="t-goal" aria-controls="goal" aria-selected="false" tabindex="-1">Goal planner</button>
+          <button role="tab" id="t-retire" aria-controls="retire" aria-selected="false" tabindex="-1">Retirement</button>
+          <button role="tab" id="t-emergency" aria-controls="emergency" aria-selected="false" tabindex="-1">Emergency fund</button>
+          <button role="tab" id="t-term" aria-controls="term" aria-selected="false" tabindex="-1">Term cover</button>
+        </div>
+
+        <!-- SIP -->
+        <div class="calc-panel" role="tabpanel" id="sip" aria-labelledby="t-sip" tabindex="0">
+          <div class="panel calc" data-calc="sip">
+            <h2 class="calc-h">SIP calculator</h2>
+            <label class="field"><span>Monthly SIP <output data-out="amount"></output></span><input type="range" data-in="amount" min="500" max="200000" step="500" value="10000"></label>
+            <label class="field"><span>Time period <output data-out="years"></output></span><input type="range" data-in="years" min="1" max="40" step="1" value="15"></label>
+            <label class="field"><span>Assumed yearly return <output data-out="rate"></output></span><input type="range" data-in="rate" min="4" max="16" step="0.5" value="12"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>You invest</span><b data-res="invested">—</b></div><div><span>Estimated gain</span><b data-res="gain" class="gain">—</b></div><div><span>Estimated value</span><b data-res="total">—</b></div></div><svg class="chart" data-chart viewBox="0 0 600 260" role="img" aria-label="Chart of amount invested and estimated value over time"></svg></div>
+        </div>
+
+        <!-- Step-up -->
+        <div class="calc-panel" role="tabpanel" id="stepup" aria-labelledby="t-stepup" tabindex="0" hidden>
+          <div class="panel calc" data-calc="stepup">
+            <h2 class="calc-h">Step-up SIP calculator</h2>
+            <label class="field"><span>Starting monthly SIP <output data-out="amount"></output></span><input type="range" data-in="amount" min="500" max="200000" step="500" value="10000"></label>
+            <label class="field"><span>Yearly step-up <output data-out="step"></output></span><input type="range" data-in="step" min="0" max="25" step="1" value="10"></label>
+            <label class="field"><span>Time period <output data-out="years"></output></span><input type="range" data-in="years" min="1" max="40" step="1" value="15"></label>
+            <label class="field"><span>Assumed yearly return <output data-out="rate"></output></span><input type="range" data-in="rate" min="4" max="16" step="0.5" value="12"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>You invest</span><b data-res="invested">—</b></div><div><span>Estimated value</span><b data-res="total">—</b></div><div><span>Extra vs flat SIP</span><b data-res="extra" class="gain">—</b></div></div><svg class="chart" data-chart viewBox="0 0 600 260" role="img" aria-label="Chart of amount invested and estimated value over time"></svg></div>
+        </div>
+
+        <!-- Lumpsum -->
+        <div class="calc-panel" role="tabpanel" id="lumpsum" aria-labelledby="t-lumpsum" tabindex="0" hidden>
+          <div class="panel calc" data-calc="lumpsum">
+            <h2 class="calc-h">Lumpsum calculator</h2>
+            <label class="field"><span>One-time investment <output data-out="amount"></output></span><input type="range" data-in="amount" min="10000" max="10000000" step="10000" value="500000"></label>
+            <label class="field"><span>Time period <output data-out="years"></output></span><input type="range" data-in="years" min="1" max="40" step="1" value="10"></label>
+            <label class="field"><span>Assumed yearly return <output data-out="rate"></output></span><input type="range" data-in="rate" min="4" max="16" step="0.5" value="12"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>You invest</span><b data-res="invested">—</b></div><div><span>Estimated gain</span><b data-res="gain" class="gain">—</b></div><div><span>Estimated value</span><b data-res="total">—</b></div></div><svg class="chart" data-chart viewBox="0 0 600 260" role="img" aria-label="Chart of amount invested and estimated value over time"></svg></div>
+        </div>
+
+        <!-- Goal -->
+        <div class="calc-panel" role="tabpanel" id="goal" aria-labelledby="t-goal" tabindex="0" hidden>
+          <div class="panel calc" data-calc="goal">
+            <h2 class="calc-h">Goal planner</h2>
+            <label class="field"><span>Goal cost in today's money <output data-out="cost"></output></span><input type="range" data-in="cost" min="100000" max="50000000" step="100000" value="2500000"></label>
+            <label class="field"><span>Years to goal <output data-out="years"></output></span><input type="range" data-in="years" min="1" max="30" step="1" value="12"></label>
+            <label class="field"><span>Expected inflation <output data-out="infl"></output></span><input type="range" data-in="infl" min="3" max="12" step="0.5" value="7"></label>
+            <label class="field"><span>Assumed yearly return <output data-out="rate"></output></span><input type="range" data-in="rate" min="4" max="16" step="0.5" value="12"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>Goal cost then</span><b data-res="future">—</b></div><div><span>Monthly SIP needed</span><b data-res="sip" class="gain">—</b></div><div><span>Or lumpsum today</span><b data-res="lump">—</b></div></div><svg class="chart" data-chart viewBox="0 0 600 260" role="img" aria-label="Chart of amount invested and estimated value over time"></svg></div>
+        </div>
+
+        <!-- Retirement -->
+        <div class="calc-panel" role="tabpanel" id="retire" aria-labelledby="t-retire" tabindex="0" hidden>
+          <div class="panel calc" data-calc="retire">
+            <h2 class="calc-h">Retirement calculator</h2>
+            <label class="field"><span>Current monthly expenses <output data-out="exp"></output></span><input type="range" data-in="exp" min="10000" max="500000" step="5000" value="50000"></label>
+            <label class="field"><span>Your age <output data-out="age"></output></span><input type="range" data-in="age" min="20" max="58" step="1" value="30"></label>
+            <label class="field"><span>Retirement age <output data-out="retireAge"></output></span><input type="range" data-in="retireAge" min="45" max="70" step="1" value="60"></label>
+            <label class="field"><span>Plan income until age <output data-out="life"></output></span><input type="range" data-in="life" min="70" max="95" step="1" value="85"></label>
+            <label class="field"><span>Expected inflation <output data-out="infl"></output></span><input type="range" data-in="infl" min="3" max="10" step="0.5" value="6"></label>
+            <label class="field"><span>Return before retirement <output data-out="rate"></output></span><input type="range" data-in="rate" min="5" max="15" step="0.5" value="11"></label>
+            <label class="field"><span>Return after retirement <output data-out="post"></output></span><input type="range" data-in="post" min="4" max="10" step="0.5" value="7"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>Monthly expense at retirement</span><b data-res="expThen">—</b></div><div><span>Corpus needed</span><b data-res="corpus">—</b></div><div><span>Monthly SIP needed</span><b data-res="sip" class="gain">—</b></div></div><svg class="chart" data-chart viewBox="0 0 600 260" role="img" aria-label="Chart of amount invested and estimated value until retirement"></svg></div>
+        </div>
+
+        <!-- Emergency -->
+        <div class="calc-panel" role="tabpanel" id="emergency" aria-labelledby="t-emergency" tabindex="0" hidden>
+          <div class="panel calc" data-calc="emergency">
+            <h2 class="calc-h">Emergency fund calculator</h2>
+            <label class="field"><span>Essential monthly expenses <output data-out="exp"></output></span><input type="range" data-in="exp" min="5000" max="300000" step="1000" value="40000"></label>
+            <label class="field"><span>EMIs per month <output data-out="emi"></output></span><input type="range" data-in="emi" min="0" max="300000" step="1000" value="15000"></label>
+            <label class="field"><span>Months to cover <output data-out="months"></output></span><input type="range" data-in="months" min="3" max="12" step="1" value="6"></label>
+            <label class="field"><span>Already set aside <output data-out="have"></output></span><input type="range" data-in="have" min="0" max="3000000" step="10000" value="100000"></label>
+          </div>
+          <div class="calc-out"><div class="res-row"><div><span>Emergency fund target</span><b data-res="target">—</b></div><div><span>Still to build</span><b data-res="gap" class="gain">—</b></div><div><span>Monthly to reach in 12 months</span><b data-res="monthly">—</b></div></div><div class="bar-track" aria-hidden="true"><span data-res-bar></span></div><p class="fine">Keep emergency money somewhere safe and easy to access, such as a savings account or a liquid fund. Ask us which suits you.</p></div>
+        </div>
+
+        <!-- Term -->
+        <div class="calc-panel" role="tabpanel" id="term" aria-labelledby="t-term" tabindex="0" hidden>
+          <div class="panel calc" data-calc="term">
+            <h2 class="calc-h">Term cover calculator</h2>
+            <label class="field"><span>Annual income <output data-out="income"></output></span><input type="range" data-in="income" min="300000" max="10000000" step="100000" value="1200000"></label>
+            <label class="field"><span>Your age <output data-out="age"></output></span><input type="range" data-in="age" min="20" max="58" step="1" value="32"></label>
+            <label class="field"><span>Retirement age <output data-out="retire"></output></span><input type="range" data-in="retire" min="50" max="70" step="1" value="60"></label>
+            <label class="field"><span>Outstanding loans <output data-out="loans"></output></span><input type="range" data-in="loans" min="0" max="20000000" step="100000" value="2500000"></label>
+            <label class="field"><span>Existing cover &amp; savings <output data-out="existing"></output></span><input type="range" data-in="existing" min="0" max="20000000" step="100000" value="1000000"></label>
+          </div>
+          <div class="calc-out"><div class="result-big"><span>Suggested life cover</span><b data-res="cover">—</b><small data-res="note"></small></div><p class="fine">Assumes your family needs 70% of your income, rising 6% a year, valued at an 8% yearly return, plus loans, minus existing cover and savings.</p></div>
+        </div>
+
+        <p class="fine" style="margin-top:28px">All calculators are illustrative only. They use an assumed constant return; real returns vary and can be negative. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance is not indicative of future returns. Results are not a recommendation of any product.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2 class="title">Turn the numbers into <em>a real plan.</em></h2>
+        <div class="btn-row"><a class="btn btn-gold" href="contact.html">Book a meeting</a><a class="btn btn-line" href="https://wa.me/919512120009?text=Hi%20AARTI%2C%20I%20used%20your%20calculator%20and%20want%20to%20start.">WhatsApp us</a></div>
+      </div>
+    </section>
